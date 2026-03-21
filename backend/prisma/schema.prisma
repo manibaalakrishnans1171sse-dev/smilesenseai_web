@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://postgres:Tarun%402004@localhost:5432/smilesense?schema=public"
+}
+
+model User {
+  id        String    @id @default(uuid())
+  name      String
+  email     String    @unique
+  password  String
+  role      String    @default("Dentist")
+  createdAt DateTime  @default(now())
+  patients  Patient[]
+}
+
+model Patient {
+  id        String     @id @default(uuid())
+  name      String
+  age       Int
+  gender    String
+  notes     String?
+  createdAt DateTime   @default(now())
+  
+  userId    String
+  user      User       @relation(fields: [userId], references: [id])
+  
+  analyses  Analysis[]
+}
+
+model Analysis {
+  id                String   @id @default(uuid())
+  patientId         String
+  imageUrl          String
+  annotatedImageUrl String?
+  symmetryScore     Float?
+  midlineDeviation  Float?
+  occlusalCant      Float?
+  lipDeviation      Float?
+  gumExposure       Float?
+  toothExposure      Float?
+  smileWidth         Float?
+  smileArcAngle      Float?
+  lipSymmetryRatio   Float?
+  gumExposureLevel   String?
+  clinicalSmileScore Float?
+  heatmapImageUrl    String?
+  aiInterpretation   String?
+  createdAt          DateTime @default(now())
+  
+  patient           Patient  @relation(fields: [patientId], references: [id])
+  
+  report            Report?
+}
+
+model Report {
+  id              String   @id @default(uuid())
+  analysisId      String   @unique
+  reportUrl       String
+  ai_summary      String?
+  recommendations String?
+  createdAt       DateTime @default(now())
+  
+  analysis        Analysis @relation(fields: [analysisId], references: [id])
+}

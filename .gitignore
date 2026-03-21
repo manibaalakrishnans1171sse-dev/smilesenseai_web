@@ -1,0 +1,46 @@
+# Environments
+ai-service/venv/
+.venv/
+env/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Node
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+ai-service/annotated/*
+ai-service/heatmaps/*
+!ai-service/annotated/.gitkeep
+!ai-service/heatmaps/.gitkeep
+
+# Logs
+*.log
+frontend/build.log
+frontend/vite_error.log
+frontend/vite_startup.log
+
+# Secret files
+.env
+site_packages_path.txt
+pip_list.txt
