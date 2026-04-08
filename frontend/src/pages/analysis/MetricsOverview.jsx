@@ -46,7 +46,7 @@ const MetricsOverview = () => {
                                     <td className="px-8 py-5 font-bold text-slate-900 text-lg">{metric.value}</td>
                                     <td className="px-8 py-5">
                                         {metric.status === 'normal' && <span className="inline-flex px-3 py-1 rounded-full text-xs font-bold text-green-700 bg-green-100 border border-green-200 uppercase tracking-wide">Normal</span>}
-                                        {metric.status === 'warning' && <span className="inline-flex px-3 py-1 rounded-full text-xs font-bold text-amber-700 bg-amber-100 border border-amber-200 uppercase tracking-wide">Monitor</span>}
+                                        {metric.status === 'warning' && <span className="inline-flex px-3 py-1 rounded-full text-xs font-bold text-amber-700 bg-amber-100 border border-amber-200 uppercase tracking-wide">Moderate</span>}
                                         {metric.status === 'alert' && <span className="inline-flex px-3 py-1 rounded-full text-xs font-bold text-red-700 bg-red-100 border border-red-200 uppercase tracking-wide">Abnormal</span>}
                                     </td>
                                     <td className="px-8 py-5 text-right font-medium text-slate-500">{metric.reference}</td>

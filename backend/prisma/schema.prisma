@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = "postgresql://postgres:Tarun%402004@localhost:5432/smilesense?schema=public"
+  url      = env("DATABASE_URL")
 }
 
 model User {

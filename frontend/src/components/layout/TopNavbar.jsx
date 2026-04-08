@@ -19,10 +19,13 @@ const TopNavbar = () => {
                 <h1 className="text-xl font-bold tracking-tight">SmileSense AI</h1>
             </div>
             <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 text-slate-600 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
-                    <User size={16} className="text-medical-500" />
+                <button
+                    onClick={() => navigate('/settings')}
+                    className="flex items-center gap-2 text-slate-600 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100 hover:bg-medical-50 hover:border-medical-200 hover:text-medical-700 transition-all cursor-pointer group"
+                >
+                    <User size={16} className="text-medical-500 group-hover:scale-110 transition-transform" />
                     <span className="font-medium text-sm">{user?.name || 'Guest'}</span>
-                </div>
+                </button>
                 <button
                     onClick={handleLogout}
                     className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors"
